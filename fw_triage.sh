@@ -9,6 +9,51 @@ echo "   | |  | '_ \/ _ \  |  _ < / _ \/ __| __|    | |/ _ \/ _\ | |_ \ _ \  "
 echo "   | |  | | | | __/  | |_) | __/\__ \ |_      | |  __/ (_| | | | | | | "
 echo "   |_|  |_| |_|\___| |____/ \___||___/\__|    |_|\___|\__,_|_| |_| |_| "
 
+# Check if noseyparker is installed, if not, download and install it
+if ! command -v noseyparker >/dev/null 2>&1; then
+    echo "\"noseyparker\" not found. Downloading and installing..."
+    arch=$(uname -m)
+    if [[ "$arch" == "x86_64" ]]; then
+        url="https://github.com/praetorian-inc/noseyparker/releases/download/v0.24.0/noseyparker-v0.24.0-x86_64-unknown-linux-musl.tar.gz"
+        tarball="test.tar.gz"
+        curl -L "$url" -o "$tarball"
+        if file "$tarball" | grep -q 'gzip compressed data'; then
+            tar -xzf "$tarball"
+            np_bin=$(find . -type f -name noseyparker | head -n1)
+            if [[ -f "$np_bin" && -x "$np_bin" ]]; then
+                sudo cp "$np_bin" /usr/local/bin/noseyparker
+                sudo chmod 775 /usr/local/bin/noseyparker
+                echo "\"noseyparker\" installed to /usr/local/bin."
+            else
+                echo "Failed to find \"noseyparker\" binary after extraction."
+                rm -rf ./noseyparker_tmp "$tarball"
+                # Unlock folder before exit
+                sudo chown -R "$USER":"$USER" .
+                sudo chmod -R u+rwX .
+                exit 1
+            fi
+        else
+            echo "Download failed or file is not a valid gzip archive. Check your network or GitHub API rate limits."
+            rm -f "$tarball"
+            # Unlock folder before exit
+            sudo chown -R "$USER":"$USER" .
+            sudo chmod -R u+rwX .
+            exit 1
+        fi
+        rm -rf ./bin ./share "$tarball"
+        rm -f CHANGELOG.md LICENSE README.md
+        # Unlock folder after install
+        sudo chown -R "$USER":"$USER" .
+        sudo chmod -R u+rwX .
+    else
+        echo "Unsupported architecture: $arch"
+        # Unlock folder before exit
+        sudo chown -R "$USER":"$USER" .
+        sudo chmod -R u+rwX .
+        exit 1
+    fi
+fi
+
 analyze_file() {
     local file_path="$1"
     [[ ! -f "$file_path" ]] && echo "Error: $file_path not found" && return
