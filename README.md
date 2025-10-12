@@ -31,8 +31,8 @@
     chmod +x fw_triage.sh
     ```
 3. Run the script:
-    ```sudo bash
-    ./fw_triage.sh
+    ```bash
+    sudo ./fw_triage.sh
     ```
 
 ## Output
