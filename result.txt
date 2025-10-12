@@ -4,11 +4,9 @@
    | |  | '_ \/ _ \  |  _ < / _ \/ __| __|    | |/ _ \/ _\ | |_ \ _ \  
    | |  | | | | __/  | |_) | __/\__ \ |_      | |  __/ (_| | | | | | | 
    |_|  |_| |_|\___| |____/ \___||___/\__|    |_|\___|\__,_|_| |_| |_| 
-Analyzing files in current directory...
-=== Analyzing: bare-metal-demo.elf ===
-Type: bare-metal-demo.elf: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), statically linked, stripped
--> Binary detected. Running noseyparker scan...
-Scanned 6.68 KiB from 1 blobs in 0 seconds (93.21 KiB/s); 7/7 new matches
+bare-metal-demo.elf: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), statically linked, stripped
+type is binary, running np scan
+Scanned 6.68 KiB from 1 blobs in 0 seconds (158.56 KiB/s); 7/7 new matches
 
  Rule                           Findings   Matches 
 ───────────────────────────────────────────────────
@@ -19,7 +17,6 @@ Scanned 6.68 KiB from 1 blobs in 0 seconds (93.21 KiB/s); 7/7 new matches
  PEM-Encoded Private Key               1         1 
 
 Run the `report` command next to show finding details.
--> Fetching noseyparker results and extracting metadata...
 
 ----------------------------------------
 
@@ -99,12 +96,9 @@ Group:
     Blob: cdbf8fba70c65bd9d8473a8216d30b207419c98c (6844 bytes, unknown type, unknown charset)
     Lines: 2:415-29:25
     Lines: 2:415-29:25
-Metadata extraction successful.
-
-=== Analyzing: bare-metal-takehome.elf ===
-Type: bare-metal-takehome.elf: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), statically linked, stripped
--> Binary detected. Running noseyparker scan...
-Scanned 6.68 KiB from 1 blobs in 0 seconds (168.37 KiB/s); 5/5 new matches
+bare-metal-takehome.elf: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), statically linked, stripped
+type is binary, running np scan
+Scanned 6.68 KiB from 1 blobs in 0 seconds (194.68 KiB/s); 5/5 new matches
 
  Rule                           Findings   Matches 
 ───────────────────────────────────────────────────
@@ -114,7 +108,6 @@ Scanned 6.68 KiB from 1 blobs in 0 seconds (168.37 KiB/s); 5/5 new matches
  PEM-Encoded Private Key               1         1 
 
 Run the `report` command next to show finding details.
--> Fetching noseyparker results and extracting metadata...
 
 ----------------------------------------
 
@@ -194,19 +187,15 @@ Group:
     Blob: 4b503c3ea1d07a4ceb553907a82c9391e62ec869 (6844 bytes, unknown type, unknown charset)
     Lines: 2:415-29:25
     Lines: 2:415-29:25
-Metadata extraction successful.
-
-=== Analyzing: dcs-8000lh.bin ===
-Type: dcs-8000lh.bin: data
--> Linux-related file. Running binwalk...
+dcs-8000lh.bin: data
+type is data, running binwalk
 BusyBox version: syslogd started: BusyBox v1.22.1
-Potential embedded init script references detected:
-_dcs-8000lh.bin.extracted/squashfs-root/mydlink-watch-dog.sh:  if [ -f "/etc/rc.d/init.d/lighttpd.sh" ]; then
+possible init scripts: _dcs-8000lh.bin.extracted/squashfs-root/mydlink-watch-dog.sh:  if [ -f "/etc/rc.d/init.d/lighttpd.sh" ]; then
 _dcs-8000lh.bin.extracted/squashfs-root/mydlink-watch-dog.sh:    /etc/rc.d/init.d/lighttpd.sh stop
 _dcs-8000lh.bin.extracted/squashfs-root/mydlink-watch-dog.sh:    /etc/rc.d/init.d/lighttpd.sh start
 _dcs-8000lh.bin.extracted/squashfs-root-0/bin/factoryReset:/etc/rc.d/init.d/logd.sh stop
 _dcs-8000lh.bin.extracted/squashfs-root-0/bin/factoryReset:/etc/rc.d/init.d/dbd.sh stop
-Scanned 16.00 MiB from 1 blobs in 0 seconds (44.34 MiB/s); 2/2 new matches
+Scanned 16.00 MiB from 1 blobs in 0 seconds (41.05 MiB/s); 2/2 new matches
 
  Rule                             Findings   Matches 
 ─────────────────────────────────────────────────────
@@ -214,7 +203,6 @@ Scanned 16.00 MiB from 1 blobs in 0 seconds (44.34 MiB/s); 2/2 new matches
  PEM-Encoded Private Key                 1         1 
 
 Run the `report` command next to show finding details.
--> Fetching noseyparker results and extracting metadata...
 
 ----------------------------------------
 
@@ -255,26 +243,13 @@ Group:
     Blob: a87757765d2eaadee1fcaba1193ac15fc3f0ecbb (16777216 bytes, application/octet-stream, unknown charset)
     Lines: 668:102959-682:29
     Lines: 668:102959-682:29
-Metadata extraction successful.
-
-=== Analyzing: result.txt ===
-Type: result.txt: Unicode text, UTF-8 text, with very long lines (2343)
-No specific analysis for this file type.
-
-=== Analyzing: wr-841n.bin ===
-Type: wr-841n.bin: data
--> Linux-related file. Running binwalk...
+result.txt: Unicode text, UTF-8 text, with very long lines (2343)
+type is unknown, skipping
+wr-841n.bin: data
+type is data, running binwalk
 BusyBox version: BusyBox v1.19.2 (2022-08-16 12:08:08 CST)
-Potential password files detected:
-_wr-841n.bin.extracted/squashfs-root/etc/passwd.bak
-Potential embedded /etc/shadow file detected:
-_wr-841n.bin.extracted/squashfs-root/etc/group:root:x:0:root
-Potential embedded init script references detected:
-_wr-841n.bin.extracted/squashfs-root/etc/inittab:::sysinit:/etc/init.d/rcS
-Scanned 4.00 MiB from 1 blobs in 0 seconds (52.74 MiB/s); 0/0 new matches
+possible password files: _wr-841n.bin.extracted/squashfs-root/etc/passwd.bak
+possible init scripts: _wr-841n.bin.extracted/squashfs-root/etc/inittab:::sysinit:/etc/init.d/rcS
+Scanned 4.00 MiB from 1 blobs in 0 seconds (17.64 MiB/s); 0/0 new matches
 
 Run the `report` command next to show finding details.
--> Fetching noseyparker results and extracting metadata...
-Metadata extraction successful.
-
-Done
