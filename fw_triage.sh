@@ -108,8 +108,6 @@ analyze_file() {
         echo "-> Linux-related file. Running binwalk..."
         binwalk -e "$file_path" > /dev/null 2>&1
          if [[ $? -eq 0 ]]; then
-            # Save current directory (script's directory)
-            script_dir="$(pwd)"
             # Determine the extracted root directory (relative to the file's directory)
             file_dir=$(dirname "$file_path")
             cd "$file_dir" || { echo "Failed to cd into $file_dir"; return; }
