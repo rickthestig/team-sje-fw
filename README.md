@@ -18,7 +18,7 @@
 - `file`
 - `grep`
 - `awk`
-- `curl`
+- `curl` (required for noseyparker install)
 - `sudo`
 - [`noseyparker`](https://github.com/praetorian-inc/noseyparker) (auto-installed if missing)
 - [`binwalk`](https://github.com/ReFirmLabs/binwalk)
