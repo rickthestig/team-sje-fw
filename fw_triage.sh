@@ -27,33 +27,23 @@ if ! command -v noseyparker >/dev/null 2>&1; then
             else
                 echo "Failed to find \"noseyparker\" binary after extraction."
                 rm -rf ./noseyparker_tmp "$tarball"
-                # Unlock folder before exit
-                sudo chown -R "$USER":"$USER" .
-                sudo chmod -R u+rwX .
                 exit 1
             fi
         else
             echo "Download failed or file is not a valid gzip archive. Check your network or GitHub API rate limits."
             rm -f "$tarball"
-            # Unlock folder before exit
-            sudo chown -R "$USER":"$USER" .
-            sudo chmod -R u+rwX .
             exit 1
         fi
         rm -rf ./bin ./share "$tarball"
         rm -f CHANGELOG.md LICENSE README.md
-        # Unlock folder after install
-        sudo chown -R "$USER":"$USER" .
-        sudo chmod -R u+rwX .
     else
         echo "Unsupported architecture: $arch"
-        # Unlock folder before exit
-        sudo chown -R "$USER":"$USER" .
-        sudo chmod -R u+rwX .
         exit 1
     fi
 fi
-
+# Unlock folder before exit
+sudo chown -R "$USER":"$USER" .
+sudo chmod -R u+rwX .
 analyze_file() {
     local file_path="$1"
     [[ ! -f "$file_path" ]] && echo "Error: $file_path not found" && return
