@@ -17,39 +17,38 @@ for file in *; do
     type=$(file "$file")
     echo $type
     #file name
+    np() {
+    rm -rf datastore.np
+    noseyparker scan "$file"
+    noseyparker report | awk '
+        BEGIN { in_block = 0; }
 
+        /^Finding / {
+            if (in_block == 1) { 
+                print "\n--- End of Previous Finding ---\n" 
+            }
+            
+            in_block = 1;
+            print "\n----------------------------------------\n"
+            print $0
+            next
+        }
+
+        in_block == 1 { 
+            print $0 
+        }
+
+            /Lines: / {
+            # Print the line before stopping
+            print $0 
+            # Set the state to stop printing
+            in_block = 0;
+            next
+        }
+        '
+    }
     if echo "$type" | grep -qi 'executable'; then
         echo "type is binary, running np scan"
-        np() {
-            rm -rf datastore.np
-            noseyparker scan "$file"
-            noseyparker report | awk '
-                BEGIN { in_block = 0; }
-
-                /^Finding / {
-                    if (in_block == 1) { 
-                        print "\n--- End of Previous Finding ---\n" 
-                    }
-                    
-                    in_block = 1;
-                    print "\n----------------------------------------\n"
-                    print $0
-                    next
-                }
-
-                in_block == 1 { 
-                    print $0 
-                }
-
-                    /Lines: / {
-                    # Print the line before stopping
-                    print $0 
-                    # Set the state to stop printing
-                    in_block = 0;
-                    next
-                }
-                '
-        }
         np
     elif echo "$type" | grep -qi 'data'; then
         echo "type is data, running binwalk"
